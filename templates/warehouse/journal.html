@@ -1,0 +1,21 @@
+{% extends 'warehouse/base.html' %}
+
+{% block content %}
+  <h2>Журнал размещений и выдач</h2>
+  <table>
+    <thead><tr><th>Тип</th><th>Стеллаж</th><th>Партия</th><th>Товар</th><th>Кол-во</th><th>Объём</th><th>Время</th></tr></thead>
+    <tbody>
+      {% for e in entries %}
+        <tr>
+          <td>{{ e.get_event_type_display }}</td>
+          <td>{{ e.shelf.name }}</td>
+          <td>{% if e.batch %}{{ e.batch.id }}{% endif %}</td>
+          <td>{% if e.batch %}{{ e.batch.product.name }}{% endif %}</td>
+          <td>{{ e.quantity }}</td>
+          <td>{{ e.volume }}</td>
+          <td>{{ e.timestamp }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

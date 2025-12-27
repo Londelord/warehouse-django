@@ -1,0 +1,20 @@
+{% extends 'warehouse/base.html' %}
+
+{% block content %}
+  <h2>Результаты поиска по запросу «{{ query }}»</h2>
+  {% if results %}
+    <ul>
+      {% for p in results %}
+        <li>{{ p.name }} (категория: {{ p.category }}) — объём/единицу: {{ p.volume_per_unit }}
+          <ul>
+            {% for b in p.batch_set.all %}
+              <li>Партия {{ b.id }} x{{ b.quantity }} поступила: {{ b.received_at }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Ничего не найдено.</p>
+  {% endif %}
+{% endblock %}

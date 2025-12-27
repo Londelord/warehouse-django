@@ -1,0 +1,24 @@
+{% extends 'warehouse/base.html' %}
+
+{% block content %}
+  <h2>Предложенное размещение для {{ product.name }} x{{ quantity }}</h2>
+  {% if allocations %}
+    <ul>
+      {% for a in allocations %}
+        <li>{{ a.shelf.name }} — единиц: {{ a.units }} объём: {{ a.volume }}</li>
+      {% endfor %}
+    </ul>
+    {% if remaining > 0 %}
+      <p>Оставшиеся единицы, которые не удалось разместить: {{ remaining }}</p>
+    {% else %}
+      <form method="post" action="{% url 'warehouse:receive' %}">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="quantity" value="{{ quantity }}">
+        <button type="submit">Подтвердить приём и размещение</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <p>Размещение невозможно.</p>
+  {% endif %}
+{% endblock %}

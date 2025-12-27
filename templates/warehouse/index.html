@@ -1,0 +1,36 @@
+{% extends 'warehouse/base.html' %}
+
+{% block content %}
+  <h2>Подобрать стеллажи для поступающей партии</h2>
+  <form method="post" action="{% url 'warehouse:propose' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Подобрать</button>
+  </form>
+
+  <h2>Поиск товара</h2>
+  <form method="get" action="{% url 'warehouse:search' %}">
+    <input type="text" name="q" placeholder="название товара">
+    <button type="submit">Поиск</button>
+  </form>
+
+  <h2>Shelves</h2>
+  {% for s in shelves %}
+    <div class="shelf">
+      <strong>{{ s.name }}</strong> — ёмкость: {{ s.capacity_volume }} занято: {{ s.used_volume }} свободно: {{ s.free_volume }}
+    </div>
+  {% empty %}
+    <p>Стеллажи не заданы. Добавьте стеллажи в админке.</p>
+  {% endfor %}
+
+  <h2>Выдать товар</h2>
+  <form method="post" action="{% url 'warehouse:issue' %}">
+    {% csrf_token %}
+    <p>
+      <label>Товар: <select name="product_id">{% for p in form.fields.product.queryset %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}</select></label>
+    </p>
+    <p><label>Количество: <input type="number" name="quantity" min="1" value="1"></label></p>
+    <button type="submit">Выдать</button>
+  </form>
+
+{% endblock %}
